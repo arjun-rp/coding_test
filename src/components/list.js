@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
+import '../App.css'
 
 function List() {
   const [data, setData] = useState([]);
+  const [search, setSearch] = useState('');
   useEffect(() => {
     fetchApi();
   }, []);
@@ -15,7 +17,14 @@ function List() {
   return (
     <div>
         <h1>User Data</h1>
-        <table className="user-table">
+        <input
+        type="text"
+        placeholder="Search User"
+        value={search}
+        onChange={(e) => {}}
+        className="search-input"
+      />
+        <table className="tableWrapper">
         <thead>
           <tr>
             <th>ID </th>
@@ -25,14 +34,14 @@ function List() {
           </tr>
         </thead>
         <tbody>
-          
-            <tr className="">
-              <td>1</td>
-              <td>Name</td>
-              <td>Address</td>
-              <td>Company name</td>
+          {data.map((user, index) => (
+            <tr key={user.id} className={index % 2 === 0 ? 'even-row' : 'odd-row'}>
+              <td>{user.id}</td>
+              <td>{user.name}</td>
+              <td>{`${user.address.city}, ${user.address.zipcode}`}</td>
+              <td>{user.company.name}</td>
             </tr>
-        
+          ))}
         </tbody>
       </table>
     </div>
